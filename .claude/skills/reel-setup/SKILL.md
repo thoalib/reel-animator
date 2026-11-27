@@ -84,7 +84,7 @@ After winget installs, a new terminal or Claude session is needed so PATH update
 - Explain how to get the key: elevenlabs.io → Developers → API keys → create, ticking Text to Speech, plus Models, Voices and User read.
 - The free plan is about 10k characters a month, enough for roughly 8–10 reels. Its terms have needed attribution and have not allowed commercial use; tell the user to check the current terms before monetising.
 
-**I. Voices:** create or extend `Assets/voices.md` with the columns `| Language | Model | Voice ID | Settings | Notes |`.
+**I. Voices:** walk the user through the casting guide in `Assets/voices.md` and start their roster: at least one narrator voice per language they'll use, and, if they plan character stories, 2–3 contrasting character voices (for example a young voice, an older voice, a deep voice).
 - English: `eleven_v3`, voice `pNInz6obpgDQGcFmaJgB` (ElevenLabs premade), stability 0.5.
 - Any other language the user wants: `eleven_v3` with `language_code` (e.g. `ml` for Malayalam; never `eleven_multilingual_v2` for Malayalam).
 - Help them pick a voice: list voices if voices_read works, or they paste an ID from the Voice Library.

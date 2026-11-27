@@ -39,9 +39,11 @@ NEW characters and props are drawn in code in the cast.js style. Never AI images
 ## 2. Voice
 
 Skip this step for wordless and footage reels.
+- Use the **voice cast** table in `cast.md` (one narrator voice for a single voice-over; one distinct voice per speaking character). If any speaker has no Voice ID, stop and ask the user to pick one (see `Assets/voices.md`).
+- **New voice test:** for any voice not used before in this language, generate one short line (about 60 characters) and let the user listen before the full generation.
 - Write each speaker's text to `edit/<slug>/vo/<speaker>.txt`. For dialogue, write one file per line, e.g. `line03_amma.txt`.
 - Run `python3 scripts/tts.py --text-file ... --dry-run` on each file. Show the total characters and wait for a yes. The free plan is about 10k characters a month, so make one take per approved script.
-- Generate: `python3 scripts/tts.py --text-file vo/<speaker>.txt --voice <ID from Assets/voices.md> --out edit/<slug>/vo --name <speaker> [--lang <code>] [--speed 1.2]`
+- Generate: `python3 scripts/tts.py --text-file vo/<speaker>.txt --voice <that speaker's ID from the voice cast> --out edit/<slug>/vo --name <speaker> [--lang <code>] [--speed 1.2]`
   - Model `eleven_v3`. For Malayalam, use `--lang ml` and never `eleven_multilingual_v2`.
   - Non-English narration usually gets `--speed 1.2`. English gets no speed-up unless it's slower than about 2.6 words/s.
   - The script normalises each file to −16 LUFS and writes `<name>_words.json`, already corrected for the speed-up.

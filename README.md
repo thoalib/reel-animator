@@ -23,6 +23,8 @@ You download this kit into a folder, run 4 commands, and approve the plan at eac
 
 The voice can be in any language ElevenLabs `eleven_v3` speaks (tested: English, Malayalam). Captions are in English or in the voice language.
 
+**Voices:** one narrator voice for a single voice-over, and one distinct voice per speaking character. `/reel-script` casts them and asks you to pick any missing voice; see the casting guide in [Assets/voices.md](Assets/voices.md).
+
 You can add your own styles: `/reel-study <URL>` studies a reel you like and turns its style into a new skill.
 
 ## Commands

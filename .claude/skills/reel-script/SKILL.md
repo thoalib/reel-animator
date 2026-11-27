@@ -65,8 +65,14 @@ Create `edit/<yyyy-mm-dd>-<slug>/brief.md` with:
 
 ## 4. Cast, sets and props (`cast.md`)
 
+**Voice cast** (skip for wordless and footage reels). Follow the casting rules in `Assets/voices.md`:
+- **Single voice-over:** one narrator voice for the whole reel, chosen for the tone (calm explainer, energetic storyteller, upbeat list).
+- **Several speaking characters:** the narrator (if any) plus **one distinct voice per speaking character**. Contrast gender, age and pitch so viewers can tell them apart, and match each character (a kid sounds young, a grandfather older, a boss firm). Never give two characters in one scene the same voice. 3–4 voices per reel at most.
+- Write a table: `| Speaker | Role | Voice brief (gender, age, accent, tone) | Voice ID | Stability |`. Fill Voice IDs from the roster in `Assets/voices.md`. If a role has no match, **ask the user** to pick one: elevenlabs.io → Voices → filter by language, gender, age and use case (narration / conversational / characters) → copy the Voice ID. Add each new voice to the roster.
+- Every chosen voice must speak the reel's language well with `eleven_v3`. /reel-video tests one short line per new voice before generating the full script.
+
 **Characters** (reuse a saved `Library/characters/` entry if the user wants a recurring character):
-`| Name | Role | Built from | Outfit / colours | Expressions used | Voice (ID from Assets/voices.md, or none) |`
+`| Name | Role | Built from | Outfit / colours | Expressions used | Voice (from the voice cast, or none) |`
 - "Built from" is a cast.js base (`CAST.hero`, `chettan`, `chechi`, `appooppan`, `kid`, `boss`, `friend`) with overrides, or NEW (describe it in one line; it will be drawn in code).
 - 3D-X/W/D can use people as 2D cards in the 3D world, or none.
 - Keep one main character in one outfit for the whole reel.
@@ -111,7 +117,7 @@ Before showing the user, confirm:
 - Every number has a picture or gag.
 - No shot runs longer than the style allows.
 - Captions avoid faces and the Instagram UI (top 220 px and bottom 380 px kept clear).
-- Each speaking character has a voice.
+- Each speaking character has its own voice in the voice cast, distinct from the others in the same scene.
 - Every set has a full scene design sheet (no flat or generic backgrounds), and each new location gets an establishing shot.
 - 2D-P reads with no sound.
 - No reference content is copied.
