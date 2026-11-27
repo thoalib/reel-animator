@@ -18,6 +18,7 @@ If no folder is given, list the `edit/` folders that have an approved script and
 - the reel's `brief.md`, `facts.md`, `cast.md`, `script.md` and `shotlist.md`
 - the style skill named in `brief.md`
 - the `hyperframes` skill
+- the `scene-design` skill (the quality bar for every background and set)
 - `Assets/README.md`, `Assets/cast/README.md`, both manifests, `Assets/voices.md`
 
 **STOP** if `script.md` or `shotlist.md` doesn't start with `APPROVED`. Tell the user to finish `/reel-script` first.
@@ -56,7 +57,8 @@ Skip this step for wordless and footage reels.
   - `Assets/cast/cast.js`
   - the voice mp3s, the music and the SFX
 - Pin one HyperFrames version in `package.json`.
-- Build shot by shot from the shot list, following the style skill. Everything is a pure function of the seek time: seeded noise, never `Math.random()` per frame.
+- **Build the sets first**, from the scene design sheets in `cast.md`, as reusable functions: all layers, dressing, story props, light, atmosphere and background life (`scene-design` §2). Snapshot each empty set and check it against the sheet before adding characters.
+- Then build shot by shot from the shot list, following the style skill. Everything is a pure function of the seek time: seeded noise, never `Math.random()` per frame.
 - Captions follow the style's caption rules, with digits for numbers, inside the safe zones and never over a face.
 - Use the accent colour from `brief.md`, only where the style allows it.
 
@@ -90,6 +92,7 @@ Skip this step for wordless and footage reels.
   - talking mouths move only on their owner's lines
   - 3D-X: the colour meaning is right
   - 2D-P: it reads with the sound off
+  - the `scene-design` §4 checklist for every shot: place and time readable, 5+ depth layers, specific dressing, believable light and shadows, background life, no flat empty areas, location continuity
 - Fix what's wrong. Show the user the contact sheet and the fix list, and wait for OK or notes.
 
 ## 5. Render and master

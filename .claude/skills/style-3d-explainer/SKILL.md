@@ -8,6 +8,8 @@ description: Style rulebook for 3D explainer reels (30–60 s) built with Three.
 Vertical 1080x1920, 30 fps, 30–60 s. An everyday question, a myth busted or a number made visible, shown inside a moving 3D world.
 Learned from the style of https://www.instagram.com/reel/DgNGncYKno8/ (Ayyology). **Style only:** never reuse its topic, script, characters, signage or scenes.
 
+**Scenes:** every set and background follows the `scene-design` skill: detailed, story-driven worlds, never flat colour backgrounds.
+
 ## 1. Beat shapes
 
 **3D-X x-ray cutaway** (~2.7 words/s; 45 s ≈ 115–120 words)

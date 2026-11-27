@@ -25,7 +25,7 @@ Print one table: `| # | Item | ✅/⚠️/❌ | Found | Fix |`
 3. ffmpeg + ffprobe 5+ with the loudnorm, atempo, ebur128, showspectrumpic and drawtext filters (`ffmpeg -hide_banner -filters`).
 4. yt-dlp.
 5. HyperFrames plugin: its skills (`hyperframes:*`) appear in this session; `npx --yes hyperframes --version`; latest `npm view hyperframes version`.
-6. Kit skills present in `.claude/skills/`: reel-setup, reel-study, reel-script, reel-video, reel-help, style-3d-explainer, style-2d-story, style-2d-parable, style-2d-list, style-footage.
+6. Kit skills present in `.claude/skills/`: reel-setup, reel-study, reel-script, reel-video, reel-help, style-3d-explainer, style-2d-story, style-2d-parable, style-2d-list, style-footage, scene-design.
 7. Third-party skills present in `.claude/skills/` (or `~/.claude/skills/`): threejs-* (13), javascript-animation, soundtrack, video-use.
 8. Folders: Assets/{music,sfx,fonts,cast,broll,3d,lib}, References/, edit/, Exports/.
 9. Fonts in Assets/fonts (shipped with the kit): Inter SemiBold/Bold/ExtraBold, Bebas Neue, Noto Sans Malayalam, and their OFL files.

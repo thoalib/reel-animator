@@ -11,6 +11,8 @@ Vertical 9:16, 1080x1920, 30 fps. One person talking to camera; something new on
 
 Tools: **video-use** for transcription, cutting, grading and caption timing. **HyperFrames** for titles, graphics, cartoon animation and camera moves. Assets come from `Assets/` (read `Assets/README.md` first).
 
+**Scenes:** every set and background follows the `scene-design` skill: detailed, story-driven worlds, never flat colour backgrounds.
+
 ## 1. Pacing
 
 - Average shot length **1.5–2.5 s** (lists and tips: faster, about 1.2 s; stories: about 2.5 s). Never hold one framing more than 4 s.

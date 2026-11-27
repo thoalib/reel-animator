@@ -8,6 +8,8 @@ description: Style rulebook for list / showcase reels (2D-L, 15–25 s) — one 
 Vertical 1080x1920, 30 or 60 fps, 15–25 s. One subject, many versions, one fixed template.
 Learned from the style of https://www.instagram.com/reel/DgKRNgPSUid/ (Tonistelk). **Style only:** never reuse its title wording, layout artwork or subject. That reel used AI images; we never do: every version is drawn in code, rendered in 3D, or the user's own footage.
 
+**Scenes:** every set and background follows the `scene-design` skill: detailed, story-driven worlds, never flat colour backgrounds.
+
 ## 1. Script
 
 ```
@@ -21,7 +23,8 @@ OUTRO : grid of all items + one line: "Which one…? Comment your pick" (or a co
 ## 2. Template
 
 - Title at the top (top ≥ 290 px so the Reels UI doesn't cover it); numbered list on the left (inactive dim, active in the accent colour, nudged right); a 9:16 card (≈450x800) on the right, inside 1250 px.
-- Dark background with a soft glow; accent colour per video.
+- Background: a designed environment that fits the subject (`scene-design`), e.g. a kitchen counter with utensils and steam for foods, an artist's desk with brushes and paper for art styles, a workshop wall for tools. Dim and blur it slightly behind the list and card so they stay readable. Accent colour per video.
+- Each card's content is a full detailed scene of that version, not an object on flat colour.
 - On every switch: hard cut inside the card + 3.5 % pop + `whoosh-short`; no transition effects.
 - Outro: tiles stagger in (0.05 s apart) into a 4x2 or 3x3 grid; the CTA text replaces the title.
 

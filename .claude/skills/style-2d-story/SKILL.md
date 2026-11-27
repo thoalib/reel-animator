@@ -10,6 +10,8 @@ Learned from the style of https://www.instagram.com/reel/DfMFp6IKWYJ/ (Ricks Cli
 
 Read first: `Assets/README.md` (licences) and `Assets/cast/README.md` (cast library).
 
+**Scenes:** every set and background follows the `scene-design` skill: detailed, story-driven worlds, never flat colour backgrounds.
+
 ## 1. Story
 
 - True and checkable: 2+ sources per claim in `facts.md`; cut or hedge ("reportedly") what can't be confirmed. (A fictional story is fine only if the user asks; say "a story" not "true story" in the caption.)

@@ -65,9 +65,10 @@ Then run `/reel-setup` in Claude Code.
 2. **Licence log:** every music track, sound, font, model or clip gets a line in `Assets/README.md`. Only CC0, Pixabay Content License, CC BY (with credit), SIL OFL, or your own footage.
 3. **Original stories only.** Reference reels teach style; never copy their topic, script, characters or art.
 4. **Facts are checked** with 2 sources, and the sources go in your caption.
-5. **One accent colour per video**, and **digits for numbers** in captions.
-6. **Nothing is animated before you approve the script.**
-7. **Nothing is installed without your yes**, and new skills or repos are vetted first.
+5. **Professional, detailed scenes.** Every background is designed from the story: its place, era, people, light, weather and background life. Never flat colour.
+6. **One accent colour per video**, and **digits for numbers** in captions.
+7. **Nothing is animated before you approve the script.**
+8. **Nothing is installed without your yes**, and new skills or repos are vetted first.
 
 ## What's in the repo
 
@@ -75,6 +76,7 @@ Then run `/reel-setup` in Claude Code.
 .claude/skills/     reel-setup, reel-study, reel-script, reel-video, reel-help   (the commands)
                     style-3d-explainer, style-2d-story, style-2d-parable,
                     style-2d-list, style-footage                                (the style rulebooks)
+                    scene-design                                                (art direction: detailed, story-driven scenes)
 Assets/             fonts (shipped), cast/ (cast.js: 7 cartoon characters + props drawn in code),
                     music/ and sfx/ manifests, download-list.md, licence log, voices.md
 templates/hf-base/  starter HyperFrames project (canvas + Three.js + cast + captions + audio)

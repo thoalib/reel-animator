@@ -10,6 +10,8 @@ Learned from the style of https://www.instagram.com/reel/Dfx4OGVN7Hy/ (V-Visuals
 
 Read first: `Assets/README.md`, `Assets/cast/README.md`. The javascript-animation skill covers acting, blocking and storyboards.
 
+**Scenes:** every set and background follows the `scene-design` skill: detailed, story-driven worlds, never flat colour backgrounds.
+
 ## 1. Beat sheet
 
 | Act | Time | Job | Sound |

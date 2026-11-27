@@ -39,7 +39,7 @@ Read first:
 | "N types / N styles / N things" | `2D-L` | names only | 15–25 s |
 | The user on camera: tips, a list or their story | `FT` | their own | 45–90 s |
 
-If an idea fits two rows, pick the one that can be **shown** best, not told. Then load that style's skill: `style-3d-explainer`, `style-2d-story`, `style-2d-parable`, `style-2d-list` or `style-footage`.
+If an idea fits two rows, pick the one that can be **shown** best, not told. Then load that style's skill (`style-3d-explainer`, `style-2d-story`, `style-2d-parable`, `style-2d-list` or `style-footage`) **and the `scene-design` skill**: every reel needs detailed, story-driven scenes.
 
 ## 2. Brief
 
@@ -71,7 +71,7 @@ Create `edit/<yyyy-mm-dd>-<slug>/brief.md` with:
 - 3D-X/W/D can use people as 2D cards in the 3D world, or none.
 - Keep one main character in one outfit for the whole reel.
 
-**Sets:** `| Set | Type (Three.js set / painted 2D / plain backdrop / footage) | Dressing | Lighting / time of day |`
+**Sets:** write one **scene design sheet** per location, following the `scene-design` skill: context (where, when, who, mood), 5 depth layers, 8+ specific dressing objects, story props, foreground framing, the light, the atmosphere, background life, the palette and any story variants. Build it from the story's own elements (its place, era, people and events). Never a flat colour or a generic room. Even a wordless or list reel gets a designed world for its cards and scenes.
 
 **Props:** the cast.js prop names (chai, phone, rupee, coin, bag, keys, bulb, box, calendar, umbrella, cup, paperclip, pen, knob, stove, car, house, arrow-up, arrow-down, question, exclaim), or NEW with a one-line description.
 
@@ -89,7 +89,7 @@ Use the style's beat structure, as a table:
 
 One row per shot. Shot length follows the style (most styles: a new shot every 2–2.5 s; 2D-P: 3–4 long shots; 2D-L: one shot per item).
 
-`| # | Time | Voice line / speaker | Set | Characters + pose / expression / action | Props | Animation + camera move | Caption | SFX (file) | Music cue | Technique |`
+`| # | Time | Voice line / speaker | Set (+ variant, and what's visible in the background) | Characters + pose / expression / action | Props | Animation + camera move | Caption | SFX (file) | Music cue | Technique |`
 
 - **Characters column:** who is in frame, where (left / centre / right, near / far), their pose and expression, and what they do. Say who talks (mouth moves) and who reacts.
 - **Animation + camera:** the move, e.g. "slow 6 % push-in", "drone top-down → chase", "hard cut + 4 % settle", "x-ray fill: engine turns beige on 'power'".
@@ -112,6 +112,7 @@ Before showing the user, confirm:
 - No shot runs longer than the style allows.
 - Captions avoid faces and the Instagram UI (top 220 px and bottom 380 px kept clear).
 - Each speaking character has a voice.
+- Every set has a full scene design sheet (no flat or generic backgrounds), and each new location gets an establishing shot.
 - 2D-P reads with no sound.
 - No reference content is copied.
 - No AI images are planned.

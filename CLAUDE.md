@@ -10,7 +10,7 @@ This folder is a reel-animator project: short animated vertical reels (1080x1920
 - `/reel-script`: facts + script + cast + scene-by-scene shot list, ending in approval
 - `/reel-video edit/<folder>`: voice, animation, review, render, master, caption
 
-Style rulebooks: `style-3d-explainer` (3D-X / 3D-W / 3D-D), `style-2d-story` (2D-S), `style-2d-parable` (2D-P), `style-2d-list` (2D-L), `style-footage` (FT), plus any `style-*` added by /reel-study.
+Style rulebooks: `style-3d-explainer` (3D-X / 3D-W / 3D-D), `style-2d-story` (2D-S), `style-2d-parable` (2D-P), `style-2d-list` (2D-L), `style-footage` (FT), plus any `style-*` added by /reel-study. `scene-design` is the art-direction rulebook that all of them use.
 
 ## Rules (always)
 
@@ -23,7 +23,8 @@ Style rulebooks: `style-3d-explainer` (3D-X / 3D-W / 3D-D), `style-2d-story` (2D
 7. **No animation before the script is approved** (`APPROVED` as the first line of `script.md` and `shotlist.md`).
 8. **ElevenLabs:** generate once per approved script (the free plan is ~10k characters a month). Never print the key from `.env`.
 9. **Vet before installing** any new skill, plugin or repo (licence, stars, last push, read the code); install only after the user says yes.
-10. Blender is installed only from /reel-video, when the user wants photoreal 3D and agrees (it needs 30–50 GB).
+10. **Professional, detailed scenes:** every background is built from the story's own place, era, people and events, with depth layers, set dressing, light, atmosphere and background life (`scene-design` skill). Never flat colour or generic sets.
+11. Blender is installed only from /reel-video, when the user wants photoreal 3D and agrees (it needs 30–50 GB).
 
 ## Layout
 

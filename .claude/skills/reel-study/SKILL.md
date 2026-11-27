@@ -30,6 +30,7 @@ If no URL was given, ask for one. Read `README.md` (the styles table) and every 
   - the sets and lighting
   - the camera moves and transitions
   - where text sits (safe zones)
+  - the scene detail: depth layers, set dressing, background life, how much each frame tells about place and time (compare against the `scene-design` skill)
 
 ## 3. Listen
 
