@@ -1,0 +1,74 @@
+{
+  "quirky-comedy-atlasaudio.mp3": {
+    "title": "Comedy Music by AtlasAudio",
+    "source": "pixabay.com/music/comedy-comedy-music-625697/",
+    "mood": "quirky / comedy",
+    "formats": "E, B"
+  },
+  "quirky-cheerful-alexmorgan.mp3": {
+    "title": "Cheerful Comedy Funny Quirky Background by alex-morgan",
+    "source": "pixabay.com/music/cartoons-cheerful-comedy-funny-quirky-background-587373/",
+    "mood": "quirky (25 s, loop)",
+    "formats": "E"
+  },
+  "quirky-eccentric-maksymmalko.mp3": {
+    "title": "Quirky - Quirky Music by MaksymMalko",
+    "source": "pixabay.com/music/eccentric-quirky-quirky-quirky-music-616896/",
+    "mood": "quirky / sneaky",
+    "formats": "E"
+  },
+  "emotional-piano-atlasaudio.mp3": {
+    "title": "Emotional Piano by AtlasAudio",
+    "source": "pixabay.com/music/solo-piano-emotional-piano-621564/",
+    "mood": "emotional piano",
+    "formats": "C"
+  },
+  "emotional-sad-piano-rain-alexmorgan.mp3": {
+    "title": "Sad Piano Emotional Rain Story by alex-morgan",
+    "source": "pixabay.com/music/modern-classical-sad-piano-emotional-rain-story-575883/",
+    "mood": "sad → hopeful piano",
+    "formats": "C"
+  },
+  "upbeat-energetic-themountain.mp3": {
+    "title": "Energetic Upbeat by The_Mountain",
+    "source": "pixabay.com/music/beats-energetic-upbeat-567417/",
+    "mood": "upbeat beats",
+    "formats": "B, E"
+  },
+  "upbeat-rock-kulakovka.mp3": {
+    "title": "Upbeat Energetic Rock by Kulakovka",
+    "source": "pixabay.com/music/rock-upbeat-energetic-rock-614902/",
+    "mood": "upbeat rock",
+    "formats": "B"
+  },
+  "hopeful-kulakovka.mp3": {
+    "title": "Hopeful by Kulakovka",
+    "source": "pixabay.com/music/beats-hopeful-614905/",
+    "mood": "hopeful / inspiring",
+    "formats": "C, D"
+  },
+  "curious-mystery-history-bearstock.mp3": {
+    "title": "Mystery History by bearstockmusic",
+    "source": "pixabay.com/music/orchestral-mystery-history-578176/",
+    "mood": "curious / mystery documentary",
+    "formats": "A, E"
+  },
+  "curious-minds-turningpages.mp3": {
+    "title": "Curious Minds by Turning_Pages",
+    "source": "pixabay.com/music/beats-curious-minds-601594/",
+    "mood": "curious explainer beat",
+    "formats": "A, D"
+  },
+  "indian-bansuri-flute-boopul.mp3": {
+    "title": "Indian Bansuri Flute Tarana Raga Music by boopul",
+    "source": "pixabay.com/music/meditationspiritual-indian-bansuri-flute-tarana-raga-music-525950/",
+    "mood": "Indian flute (8 min; trim)",
+    "formats": "A, C (Kerala scenes)"
+  },
+  "calm-ambient-dreamscape.mp3": {
+    "title": "Calm Ambient Dreamscape by morgan-ambient",
+    "source": "pixabay.com/music/ambient-calm-ambient-dreamscape-529861/",
+    "mood": "calm ambient",
+    "formats": "D"
+  }
+}

@@ -1,0 +1,30 @@
+# secrets
+.env
+.env.*
+!.env.example
+# per-user work (never shared)
+edit/
+Exports/
+References/
+Raw/
+Assets/broll/*
+!Assets/broll/.gitkeep
+Assets/3d/*
+!Assets/3d/.gitkeep
+# downloaded by /reel-setup (licences don't allow redistribution, or fetched per machine)
+Assets/music/*.mp3
+Assets/sfx/*.mp3
+Assets/lib/three.module.js
+# third-party skills installed by /reel-setup
+.claude/skills/threejs-*/
+.claude/skills/javascript-animation/
+.claude/skills/soundtrack/
+.claude/skills/video-use/
+.claude/settings.local.json
+# tool output
+node_modules/
+.hyperframes/
+renders/
+__pycache__/
+.DS_Store
+Thumbs.db

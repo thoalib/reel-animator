@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "InterSemi"; src: url("assets/fonts/Inter-SemiBold.otf") format("opentype"); }
+      @font-face { font-family: "NotoML"; src: url("assets/fonts/NotoSansMalayalam-Variable.ttf") format("truetype"); }
+      :root { --ground: #1b1d22; --ink: #ffffff; --accent: #38bdf8; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #stage { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      .cap { position: absolute; left: 0; width: 1080px; text-align: center; color: var(--ink);
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.6); }
+      #c1 { top: 300px; font: 72px/1.1 "InterSemi", sans-serif; }
+      #c2 { top: 400px; font: 600 64px/1.3 "NotoML", sans-serif; color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+      <canvas id="stage" class="clip" data-start="0" data-duration="3" data-track-index="0" width="1080" height="1920"></canvas>
+      <div id="caps" data-track-kind="captions">
+        <div id="c1" class="cap clip" data-start="0.2" data-duration="2.8" data-track-index="1">Setup works!</div>
+        <div id="c2" class="cap clip" data-start="0.6" data-duration="2.4" data-track-index="1">നമസ്കാരം</div>
+      </div>
+      <audio id="pop" class="clip" src="assets/pop.mp3" data-start="1.0" data-track-index="2" data-volume="0.6"></audio>
+    </div>
+
+    <script>
+      // HTML layers (captions) animate with a paused GSAP timeline that HyperFrames seeks.
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#c1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, 0.2);
+      tl.fromTo("#c2", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 0.6);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+
+    <script type="module">
+      import * as THREE from "./assets/lib/three.module.js";
+      import { person, CAST } from "./assets/cast.js";
+
+      const FW = 1080, FH = 1920;
+      const main = document.getElementById("stage").getContext("2d");
+      const clamp01 = (x) => Math.min(1, Math.max(0, x));
+      const sm = (a, b, t) => { const x = clamp01((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+
+      // --- 3D layer: rendered off-screen, composited onto the stage each frame ---
+      const gl = document.createElement("canvas"); gl.width = 360; gl.height = 360;
+      const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1); renderer.setSize(360, 360, false); renderer.outputColorSpace = THREE.SRGBColorSpace;
+      const scene = new THREE.Scene();
+      const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 50); cam.position.set(0, 0, 6);
+      scene.add(new THREE.HemisphereLight("#ffffff", "#334", 1.6));
+      const key = new THREE.DirectionalLight("#ffffff", 2.2); key.position.set(3, 4, 5); scene.add(key);
+      const cube = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.6, 1.6), new THREE.MeshStandardMaterial({ color: "#38bdf8", roughness: 0.4 }));
+      scene.add(cube);
+
+      // --- everything is a pure function of t (seconds) ---
+      function renderAt(t) {
+        // background: a code-drawn sky and ground
+        const g = main.createLinearGradient(0, 0, 0, FH);
+        g.addColorStop(0, "#20304a"); g.addColorStop(0.62, "#f2a65a"); g.addColorStop(0.62, "#3f6e48"); g.addColorStop(1, "#2c4f33");
+        main.setTransform(1, 0, 0, 1, 0, 0); main.fillStyle = g; main.fillRect(0, 0, FW, FH);
+
+        // 3D cube in the top-right corner
+        cube.rotation.set(t * 0.9, t * 1.3, 0);
+        renderer.render(scene, cam);
+        main.drawImage(gl, FW - 380, 560);
+
+        // cast character waving (right arm up and swinging), slow 4 % push-in on the whole frame
+        const wave = 1.6 + 0.25 * Math.sin(t * 9);
+        const up = sm(0.3, 0.6, t);
+        main.save();
+        const k = 1 + 0.04 * (t / 3);
+        main.setTransform(k, 0, 0, k, (FW / 2) * (1 - k), FH * 0.6 * (1 - k));
+        person(main, 460, 1640, 1.25, { ...CAST.hero, armR: up * wave, elbowR: up * 0.9, mouth: t > 1 ? "grin" : "smile", eyes: t > 1 ? "happy" : "open" });
+        main.restore();
+      }
+
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["base"] = (async () => { await document.fonts.ready; await renderer.compileAsync(scene, cam); renderAt(0); })();
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+    </script>
+  </body>
+</html>
