@@ -8,7 +8,6 @@ You download this kit into a folder, run 4 commands, and approve the plan at eac
 /reel-setup  →  /reel-study <URL> (optional)  →  /reel-script  →  /reel-video
 ```
 
-Teachers: [TEACHING.md](TEACHING.md) is a lesson-by-lesson guide with the exact prompts to give students.
 
 ## What you can make
 
@@ -40,7 +39,12 @@ You can add your own styles: `/reel-study <URL>` studies a reel you like and tur
 
 1. Install [Claude Code](https://claude.com/claude-code). On Windows, also install [Git for Windows](https://git-scm.com/download/win).
 2. Make an empty folder and open Claude Code in it.
-3. Paste prompt 1 from [TEACHING.md](TEACHING.md). It downloads this kit into the folder (not a subfolder) and runs `/reel-setup`.
+3. Paste this prompt. It downloads the kit straight into the folder (not a subfolder) and starts the setup:
+   ```text
+   Download the reel-animator kit from https://github.com/thoalib/reel-animator into THIS folder (directly here, not into a subfolder).
+   If the folder is empty: git clone https://github.com/thoalib/reel-animator.git .  Otherwise: git init, git remote add origin https://github.com/thoalib/reel-animator.git, git fetch origin, git checkout -t origin/main (stop and tell me if any file would be overwritten).
+   Then read .claude/skills/reel-setup/SKILL.md and run it.
+   ```
 
 Or do it by hand:
 ```bash
@@ -83,7 +87,6 @@ templates/hf-base/  starter HyperFrames project (canvas + Three.js + cast + capt
 scripts/            tts.py (ElevenLabs voice + word timings), media.py (cuts, contact sheets,
                     loudness, spectrum, silence, mastering)
 CLAUDE.md           the rules Claude follows in this folder
-TEACHING.md         lesson-by-lesson teaching guide with the prompts
 Library/            your saved sets, characters and props (private, git-ignored)
 ```
 
