@@ -3,6 +3,8 @@
 .env.*
 !.env.example
 # per-user work (never shared)
+Library/*
+!Library/README.md
 edit/
 Exports/
 References/

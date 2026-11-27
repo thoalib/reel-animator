@@ -8,7 +8,7 @@ You download this kit into a folder, run 4 commands, and approve the plan at eac
 /reel-setup  →  /reel-study <URL> (optional)  →  /reel-script  →  /reel-video
 ```
 
-Teachers: [TEACHING.md](TEACHING.md) has the exact prompts to give students.
+Teachers: [TEACHING.md](TEACHING.md) is a lesson-by-lesson guide with the exact prompts to give students.
 
 ## What you can make
 
@@ -83,10 +83,13 @@ templates/hf-base/  starter HyperFrames project (canvas + Three.js + cast + capt
 scripts/            tts.py (ElevenLabs voice + word timings), media.py (cuts, contact sheets,
                     loudness, spectrum, silence, mastering)
 CLAUDE.md           the rules Claude follows in this folder
-TEACHING.md         the prompts to give students
+TEACHING.md         lesson-by-lesson teaching guide with the prompts
+Library/            your saved sets, characters and props (private, git-ignored)
 ```
 
-Not in the repo (fetched by `/reel-setup`): the music and sound-effect files (their licences don't allow redistribution), Three.js, and the third-party skills (threejs-skills, javascript-animation-skills, video-use). Your own work (`edit/`, `Exports/`, `References/`, `.env`) is git-ignored, so `git pull` updates the kit safely.
+**No ready-made sets.** Every set, character and prop is designed from your script. When you make one you like, `/reel-video` offers to save it to your private `Library/` so later reels can reuse it.
+
+Not in the repo (fetched by `/reel-setup`): the music and sound-effect files (their licences don't allow redistribution), Three.js, and the third-party skills (threejs-skills, javascript-animation-skills, video-use). Your own work (`edit/`, `Exports/`, `References/`, `Library/`, `.env`) is git-ignored, so `git pull` updates the kit safely.
 
 ## Style references
 

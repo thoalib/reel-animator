@@ -55,7 +55,7 @@ One word at a time on the word timings: Inter ExtraBold 74 px, white, 12 px dark
 
 ## 6. Build notes
 
-A template HTML with `{{CAPTIONS}}`, `{{SFX}}`, `{{WORDS}}` placeholders, filled from `vo/words.json` by a small script, so a new voice take re-times everything. Per frame: render the Three.js set to an off-screen canvas, draw it, then the cast with `cast.js` on top, all from the seek time.
+A template HTML with `{{CAPTIONS}}`, `{{SFX}}`, `{{WORDS}}` placeholders, filled from `vo/words.json` by a small script, so a new voice take re-times everything. Per frame (all from the seek time): redraw each character with `cast.js` onto its own card canvas, render the Three.js set with the character cards inside it (see `scene-design` §2, "Characters as cards"), then draw rain and other front overlays in 2D.
 
 ## 7. Check
 

@@ -18,6 +18,7 @@ If no folder is given, list the `edit/` folders that have an approved script and
 - the reel's `brief.md`, `facts.md`, `cast.md`, `script.md` and `shotlist.md`
 - the style skill named in `brief.md`
 - the `hyperframes` skill
+- `Library/README.md` (if `cast.md` reuses a saved set, character or prop)
 - the `scene-design` skill (the quality bar for every background and set)
 - `Assets/README.md`, `Assets/cast/README.md`, both manifests, `Assets/voices.md`
 
@@ -57,7 +58,7 @@ Skip this step for wordless and footage reels.
   - `Assets/cast/cast.js`
   - the voice mp3s, the music and the SFX
 - Pin one HyperFrames version in `package.json`.
-- **Build the sets first**, from the scene design sheets in `cast.md`, as reusable functions: all layers, dressing, story props, light, atmosphere and background life (`scene-design` §2). Snapshot each empty set and check it against the sheet before adding characters.
+- **Build the sets first**, from the scene design sheets in `cast.md`, each as its own module `hf/sets/<set-name>.js` exporting `build(scene, THREE, opts)` (so it can be saved to the library later): all layers, dressing, story props, light, atmosphere and background life (`scene-design` §2). Snapshot each empty set and check it against the sheet before adding characters.
 - Then build shot by shot from the shot list, following the style skill. Everything is a pure function of the seek time: seeded noise, never `Math.random()` per frame.
 - Captions follow the style's caption rules, with digits for numbers, inside the safe zones and never over a face.
 - Use the accent colour from `brief.md`, only where the style allows it.
@@ -68,7 +69,7 @@ Skip this step for wordless and footage reels.
   - The x-ray uses the fresnel ghost shader with the colour meaning (cyan / beige / coral).
   - Use the threejs-* skills.
 - **2D (2D-S / 2D-P / 2D-L):**
-  - Per frame, draw the set (a Three.js set rendered off-screen, or a painted 2D background), then the cast.js characters, then the props attached to the hand anchors, then bubbles.
+  - On Three.js sets, the cast.js characters are cards inside the 3D scene (`scene-design` §2), so depth and fog work. On painted 2D sets, draw them back to front. Props attach to the hand anchors; bubbles and weather go on top.
   - A template with `{{CAPTIONS}}`, `{{SFX}}` and `{{WORDS}}` filled from the words files lets a new voice take re-time everything.
   - The javascript-animation skill covers acting and staging.
 - **Footage (FT):**
@@ -105,7 +106,11 @@ Skip this step for wordless and footage reels.
   - the music fades out over the last 1 s (where used)
   - there are no audio gaps or black frames
 
-## 6. Caption (`caption.md`)
+## 6. Save to the library (ask)
+
+Offer to save each new set, recurring character and NEW prop to `Library/`, following `scene-design` §4: the module, the design sheet, a preview snapshot, and a tagged line in `Library/README.md`. Save only with a yes.
+
+## 7. Caption (`caption.md`)
 
 - the hook line
 - 2–4 body lines

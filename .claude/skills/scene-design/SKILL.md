@@ -59,6 +59,12 @@ Variants: how it changes across the story (night version, after the flood, crowd
 - Weather and particles: rain streaks + splashes + puddle ripples, dust motes in light shafts, falling leaves, fireflies. Seed them all; never use `Math.random()` per frame.
 
 **Characters in the world**
+- **Characters as cards inside the 3D set (recommended).** Draw each cast.js character onto its own off-screen canvas (e.g. 800x1300 px, 500 px per metre, feet at the bottom centre), and use it as a `CanvasTexture` on a plane in the Three.js scene, with `alphaTest` and `transparent`. Place the plane at the character's floor position and turn it to face the camera every frame (`rotation.y = atan2(cam.x - x, cam.z - z)`). Set `needsUpdate = true` after redrawing.
+  - Depth then sorts itself: counters hide legs, people in front of the counter stay in front, and fog applies.
+  - Props, pour streams and steam that belong to the character are drawn on the same card.
+  - Tint the material colour for the environment (warm `#ffe6c8` indoors, cooler outdoors).
+  - Add a ground shadow as a separate soft radial-gradient plane on the floor.
+- Only overlays that sit in front of everything (rain, drips, lightning flash, vignette) are drawn in 2D after the 3D render.
 - Ground them: a contact shadow under the feet, light from the same side as the set's key light, and a slight colour tint from the environment (warm interior, blue night).
 - Scale: people match the doors, furniture and vehicles around them.
 - Extras: background people (simplified cast.js figures, dimmer and smaller) make public places feel alive: a market, a bus stop, an office.
@@ -70,7 +76,19 @@ Variants: how it changes across the story (night version, after the flood, crowd
 - Lead the eye: light, contrast and the accent colour sit on the story point, and the background is a little darker and less saturated than the subject.
 - Every shot moves a little (a push-in, parallax drift, or background life), so there are no dead frames.
 
-## 4. Review checklist (in /reel-video, on the contact sheet)
+## 4. Your library: save and reuse
+
+No sets ship with the kit. Every set is designed from the script. What a student builds can be saved to their own `Library/` folder (git-ignored, private to them) and reused in later reels:
+```
+Library/
+  sets/<set-name>/        set.js (exports build(scene, THREE, opts) + any textures code), sheet.md (the scene design sheet), preview.png, variants
+  characters/<name>/      character.json (cast.js base + outfit overrides + signature poses), preview.png
+  props/<name>/           prop.js (a draw function in cast.js style, or a Three.js builder), preview.png
+```
+- **Saving:** at the end of /reel-video, offer to save each new set, recurring character and NEW prop. Save only with a yes. Write a short line in `Library/README.md` (name, what it is, the reel it came from, tags like "kerala, interior, night, rain").
+- **Reusing:** /reel-script searches `Library/README.md` tags before designing a location. A saved set is a starting point, not a shortcut: re-dress it for the new story (new props, time of day, weather, variant) and still write a full design sheet.
+
+## 5. Review checklist (in /reel-video, on the contact sheet)
 
 For every shot, answer yes / no:
 1. Can you tell where and when this is with the sound off?

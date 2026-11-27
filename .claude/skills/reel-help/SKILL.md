@@ -10,6 +10,7 @@ argument-hint: "[your idea, optional]"
    - Is setup done? (Assets/lib/three.module.js, the music and SFX, `.env`)
    - Which `edit/` folders exist, and is each approved or exported?
    - Which `style-*` skills exist, including any added by /reel-study?
+   - What's saved in `Library/README.md` (sets, characters and props from earlier reels)?
 2. Show the styles as a short table: code, what it looks like, length, voice.
 3. If the user gave an idea, recommend one style in one line (why), plus a second choice.
 4. Show the commands in order, marking the ones already done:

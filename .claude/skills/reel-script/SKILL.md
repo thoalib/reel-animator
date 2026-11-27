@@ -65,13 +65,13 @@ Create `edit/<yyyy-mm-dd>-<slug>/brief.md` with:
 
 ## 4. Cast, sets and props (`cast.md`)
 
-**Characters:**
+**Characters** (reuse a saved `Library/characters/` entry if the user wants a recurring character):
 `| Name | Role | Built from | Outfit / colours | Expressions used | Voice (ID from Assets/voices.md, or none) |`
 - "Built from" is a cast.js base (`CAST.hero`, `chettan`, `chechi`, `appooppan`, `kid`, `boss`, `friend`) with overrides, or NEW (describe it in one line; it will be drawn in code).
 - 3D-X/W/D can use people as 2D cards in the 3D world, or none.
 - Keep one main character in one outfit for the whole reel.
 
-**Sets:** write one **scene design sheet** per location, following the `scene-design` skill: context (where, when, who, mood), 5 depth layers, 8+ specific dressing objects, story props, foreground framing, the light, the atmosphere, background life, the palette and any story variants. Build it from the story's own elements (its place, era, people and events). Never a flat colour or a generic room. Even a wordless or list reel gets a designed world for its cards and scenes.
+**Sets:** first check `Library/README.md` for saved sets, characters and props whose tags fit the story; reuse one only if it truly fits, re-dressed for this story. Then write one **scene design sheet** per location, following the `scene-design` skill: context (where, when, who, mood), 5 depth layers, 8+ specific dressing objects, story props, foreground framing, the light, the atmosphere, background life, the palette and any story variants. Build it from the story's own elements (its place, era, people and events). Never a flat colour or a generic room. Even a wordless or list reel gets a designed world for its cards and scenes.
 
 **Props:** the cast.js prop names (chai, phone, rupee, coin, bag, keys, bulb, box, calendar, umbrella, cup, paperclip, pen, knob, stove, car, house, arrow-up, arrow-down, question, exclaim), or NEW with a one-line description.
 
