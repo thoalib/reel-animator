@@ -73,7 +73,8 @@ def sheet(a):
     v = next(s for s in probe(media)["streams"] if s["codec_type"] == "video")
     num, den = v["r_frame_rate"].split("/")
     fps = int(num) / int(den)
-    frames = sorted({int(t * fps) for t in times})
+    last = int(float(probe(media)["format"]["duration"]) * fps) - 1
+    frames = sorted({min(int(t * fps), last) for t in times})
     sel = "+".join(f"eq(n\\,{n})" for n in frames)
     times = frames
     rows = (len(times) + 3) // 4
@@ -109,7 +110,8 @@ def master(a):
     r = sh(["ffmpeg", "-hide_banner", "-i", str(a.media), "-af", f"loudnorm=I={a.lufs}:TP=-1:LRA=11:print_format=json", "-f", "null", "-"], check=False)
     m = json.loads(r.stderr[r.stderr.rfind("{"):r.stderr.rfind("}") + 1])
     af = (f"loudnorm=I={a.lufs}:TP=-1:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
-          f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+          f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,"
+          "alimiter=limit=0.84:attack=2:release=60:level=false")
     sh(["ffmpeg", "-y", "-v", "error", "-i", str(a.media), "-c:v", "copy", "-af", af, "-ar", "48000", "-c:a", "aac", "-b:a", "320k", str(a.out)])
     print(f"-> {a.out}")
     loudness(argparse.Namespace(media=a.out))
