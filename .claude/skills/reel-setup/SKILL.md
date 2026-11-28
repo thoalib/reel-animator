@@ -11,7 +11,9 @@ You are setting up the reel-animator kit in this folder (the repo root = the pro
 ## Ground rules
 
 - Detect the system first (macOS / Windows / Linux + distro) and use only the matching commands. On Windows, run commands in Git Bash (Claude Code's shell); use PowerShell only for `winget`. Use relative forward-slash paths inside the project.
-- Anything that needs `sudo` or an admin prompt: show the exact command and let the user run it.
+- **The user works only in the Claude Code desktop app and never types terminal commands.** You run every command yourself. Never ask them to open a terminal or paste a command.
+- Prefer installs that need no password. If one needs `sudo` or an admin password: if you have a tool that runs a command in the app's Terminal panel (`run_in_terminal`), start it there so the user only types their computer password; otherwise use the official graphical installer (.pkg / .msi / .exe) and tell them which button to click. Windows UAC prompts are just "Yes" clicks.
+- The app asks the user before you run commands: tell them to click **Allow** for the setup steps.
 - Ask before every install, download or overwrite; group small items into one question.
 - Never print, echo or log the ElevenLabs key or any part of it.
 - **Blender is NOT installed here.** It's installed later by `/reel-video`, only when the user picks a Blender (photoreal 3D) reel and agrees.
@@ -52,13 +54,16 @@ Then give a one-line verdict and a numbered fix plan (command, download size, di
 | python 3 | `brew install python` | `winget install Python.Python.3.12` | `sudo apt install python3 pipx` | `sudo dnf install python3 pipx` |
 | gh | `brew install gh` | `winget install GitHub.cli` | `sudo apt install gh` | `sudo dnf install gh` |
 
-After winget installs, a new terminal or Claude session is needed so PATH updates. HyperFrames renders with its own headless Chrome; on Linux, install any shared libraries its check reports missing.
+After winget installs, the user must start a new session in the app (same folder) so PATH updates; tell them, and say "then type /reel-setup". HyperFrames renders with its own headless Chrome; on Linux, install any shared libraries its check reports missing.
 
-**B. HyperFrames plugin**, if missing. Ask the user to type these two slash commands in Claude Code (Claude can't run slash commands), then restart the session and run `/reel-setup` again:
-```text
-/plugin marketplace add heygen-com/hyperframes
-/plugin install hyperframes@hyperframes
+**B. HyperFrames plugin**, if missing. Install it yourself with the Claude Code CLI, after a yes:
+```bash
+claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes
 ```
+- Find `claude` on PATH first. On macOS the desktop app also keeps it under `~/Library/Application Support/Claude/claude-code/<version>/`; on Windows under `%APPDATA%/Claude/claude-code/`. Use the newest version folder.
+- If no `claude` command can be found, ask the user to add it from the app's plugin settings: add the marketplace `heygen-com/hyperframes`, then install **hyperframes**.
+- Then tell the user: "Start a new session in this folder and type `/reel-setup` to finish."
 
 **C. Folders:** create the missing folders from check 8.
 
@@ -80,7 +85,7 @@ After winget installs, a new terminal or Claude session is needed so PATH update
 **G. Music:** do the same for the music rows (about 12 tracks, roughly 40 MB). Ask before starting, because it takes a while.
 
 **H. ElevenLabs:**
-- If `.env` is missing, create it with `ELEVENLABS_API_KEY=` and ask the user to paste their own key into the file (never into the chat).
+- If `.env` is missing, create it with `ELEVENLABS_API_KEY=`. Then open it in the system text editor for the user (macOS `open -e .env`, Windows `notepad .env`, Linux `xdg-open .env`) and ask them to paste their key after the `=`, save, close it and say "done". Never ask for the key in the chat, and never read it back.
 - Explain how to get the key: elevenlabs.io → Developers → API keys → create, ticking Text to Speech, plus Models, Voices and User read.
 - The free plan is about 10k characters a month, enough for roughly 8–10 reels. Its terms have needed attribution and have not allowed commercial use; tell the user to check the current terms before monetising.
 

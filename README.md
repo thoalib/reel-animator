@@ -39,20 +39,18 @@ You can add your own styles: `/reel-study <URL>` studies a reel you like and tur
 
 ## Getting started
 
-1. Install [Claude Code](https://claude.com/claude-code). On Windows, also install [Git for Windows](https://git-scm.com/download/win).
-2. Make an empty folder and open Claude Code in it.
+Everything is done by typing prompts in the **Claude Code desktop app**. You never use a terminal: Claude runs the commands, and you click **Allow** when it asks.
+
+1. Install the [Claude desktop app](https://claude.com/download), sign in, and open the **Code** tab. On Windows, also install [Git for Windows](https://git-scm.com/download/win) (a normal installer).
+2. Make an empty folder (e.g. `Reels`), and start a new Code session with that folder selected.
 3. Paste this prompt. It downloads the kit straight into the folder (not a subfolder) and starts the setup:
    ```text
    Download the reel-animator kit from https://github.com/thoalib/reel-animator into THIS folder (directly here, not into a subfolder).
    If the folder is empty: git clone https://github.com/thoalib/reel-animator.git .  Otherwise: git init, git remote add origin https://github.com/thoalib/reel-animator.git, git fetch origin, git checkout -t origin/main (stop and tell me if any file would be overwritten).
+   If git isn't installed, download https://github.com/thoalib/reel-animator/archive/refs/heads/main.zip and move the contents of its reel-animator-main folder (including the hidden .claude folder) here.
    Then read .claude/skills/reel-setup/SKILL.md and run it.
    ```
-
-Or do it by hand:
-```bash
-git clone https://github.com/thoalib/reel-animator.git .
-```
-Then run `/reel-setup` in Claude Code.
+4. After that, type `/` in the message box to see the commands.
 
 ## What it costs
 
